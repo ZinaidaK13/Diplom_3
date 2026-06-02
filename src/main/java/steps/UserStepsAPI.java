@@ -4,6 +4,7 @@ import data.UserData;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import request.LoginUserRequestAPI;
+import request.UserRequestAPI;
 
 import static io.restassured.RestAssured.given;
 import static org.apache.http.HttpStatus.SC_ACCEPTED;
@@ -41,4 +42,19 @@ public class UserStepsAPI {
                 .post(UserData.USER_LOGIN_ENDPOINT);
 
     }
+
+    @Step("Отправить POST-запрос на создание пользователя")
+    public static Response createUserAPI(UserRequestAPI request) {
+        return given()
+                .baseUri("https://stellarburgers.education-services.ru")
+                .log().all()
+                .header("Content-Type", "application/json")
+                .body(request)
+                .when()
+                .post(UserData.USER_CREATE_ENDPOINT)
+                .then()
+                .log().all()
+                .extract().response();
+                    }
+
 }

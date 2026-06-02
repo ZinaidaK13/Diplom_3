@@ -64,5 +64,32 @@ public class OrderPage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(tabFillingsActive));
 
     }
+    @Step("Проверить, что вкладка «Соусы» активна")
+    public boolean tabSaucesActive() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(tabSaucesActive)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    @Step("Проверить, что вкладка «Булки» активна")
+    public boolean tabBunsActive() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(tabSBunsActive)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    @Step("Проверить, что вкладка «Начинки» активна")
+    public boolean tabFillingsActive() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(tabFillingsActive)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+
 }
 

@@ -7,8 +7,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import pages.RegistrationPage;
 
 public class BaseUITest {
-    WebDriver driver;
-    RegistrationPage registrationPage;
+    protected WebDriver driver;
+    protected RegistrationPage registrationPage;
 
     @Before
     public void startBrowser() {

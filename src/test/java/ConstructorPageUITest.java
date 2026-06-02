@@ -5,6 +5,8 @@ import org.junit.Test;
 import org.junit.runners.MethodSorters;
 import pages.OrderPage;
 
+import static org.junit.Assert.assertTrue;
+
 
 public class ConstructorPageUITest extends BaseUITest {
     @Test
@@ -14,7 +16,9 @@ public class ConstructorPageUITest extends BaseUITest {
         OrderPage page = new OrderPage(driver);
         page.open();
         page.switchToSaucesTab();
+        assertTrue("Вкладка 'Соусы' должна быть активной", page.tabSaucesActive());
     }
+
     @Test
     @DisplayName("UI: Переход на вкладку «Булки»")
     @Description("Клик по «Булки» → вкладка становится активной")
@@ -23,6 +27,7 @@ public class ConstructorPageUITest extends BaseUITest {
         page.open();
         page.switchToSaucesTab();
         page.switchToBunsTab();
+        assertTrue("Вкладка 'Булки' должна быть активной", page.tabBunsActive());
     }
 
 
@@ -33,5 +38,6 @@ public class ConstructorPageUITest extends BaseUITest {
         OrderPage page = new OrderPage(driver);
         page.open();
         page.switchToFillingsTab();
+        assertTrue("Вкладка 'Начинки' должна быть активной", page.tabFillingsActive());
     }
 }
