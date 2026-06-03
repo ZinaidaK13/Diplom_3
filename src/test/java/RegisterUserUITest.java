@@ -36,9 +36,7 @@ public class RegisterUserUITest  extends BaseUITest {
         page.setInputPassword(user.getPassword());
         page.clickButtonRegistration();
 
-
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.urlContains("/login"));
+        page.verifyRedirectToLogin();;
 
     }
 

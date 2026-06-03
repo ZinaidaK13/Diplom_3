@@ -61,4 +61,9 @@ public class RegistrationPage {
             return false;
         }
     }
+
+    @Step("Дождаться редиректа на страницу входа")
+    public void verifyRedirectToLogin() {
+        wait.until(ExpectedConditions.urlContains("/login"));
+    }
 }
